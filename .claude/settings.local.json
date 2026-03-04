@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(git:*)",
+      "Bash(chmod +x:*)",
+      "Bash(nvidia-smi:*)",
+      "Bash(pip3 list:*)",
+      "Bash(pip3 install:*)",
+      "Bash(source:*)",
+      "Bash(nvcc:*)",
+      "Bash(echo:*)",
+      "Bash(docker:*)",
+      "Bash(bash:*)"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  vllm-server:
+    # 使用官方 vLLM 鏡像（支援 ARM64）
+    image: vllm/vllm-openai:latest
+    container_name: qwen3-vllm
+    restart: unless-stopped
+
+    # GPU 配置
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    # 環境變量
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VLLM_ATTENTION_BACKEND=FLASH_ATTN
+
+    # 端口映射
+    ports:
+      - "8000:8000"
+
+    # 掛載目錄
+    volumes:
+      # 模型目錄（請將模型放在此處）
+      - ./models:/models:ro
+      # 日誌目錄
+      - ./logs:/logs
+
+    # vLLM 啟動參數
+    command: >
+      --model /models/qwen2.5-coder-32b-instruct
+      --host 0.0.0.0
+      --port 8000
+      --dtype auto
+      --gpu-memory-utilization 0.9
+      --max-model-len 8192
+      --block-size 16
+      --max-num-seqs 256
+      --tensor-parallel-size 1
+
+    # 健康檢查
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # 評估容器（可選）
+  evaluator:
+    build:
+      context: .
+      dockerfile: Dockerfile.evaluator
+    container_name: qwen3-evaluator
+    depends_on:
+      vllm-server:
+        condition: service_healthy
+
+    environment:
+      - VLLM_HOST=http://vllm-server:8000
+      - PYTHONUNBUFFERED=1
+
+    volumes:
+      - ./test_cases:/app/test_cases:ro
+      - ./results:/app/results
+      - ./config.yaml:/app/config.yaml:ro
+
+    # 運行評估（保持容器運行以便手動執行）
+    command: tail -f /dev/null

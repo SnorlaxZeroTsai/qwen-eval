@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # 使用環境變量禁用 Triton 編譯
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    container_name: qwen3-vllm
+    restart: unless-stopped
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VLLM_ATTENTION_BACKEND=FLASH_ATTN
+      # 禁用 Triton PTX 編譯（相容 GB10）
+      - VLLM_USE_TRITON_FLASH_ATTN=0
+      - TORCH_COMPILE_BACKEND=eager
+      - VLLM_USE_MODELSCOPE=False
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./models:/models:ro
+      - ./logs:/logs
+
+    # 使用更保守的參數
+    command: >
+      /models/qwen2.5-coder-32b-instruct
+      --host 0.0.0.0
+      --port 8000
+      --dtype auto
+      --gpu-memory-utilization 0.8
+      --max-model-len 4096
+      --block-size 16
+      --max-num-seqs 64
+      --tensor-parallel-size 1
+      --disable-custom-all-reduce
+      --enforce-eager
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+    # 設置資源限制
+    deploy:
+      resources:
+        limits:
+          memory: 32G
+        reservations:
+          memory: 16G

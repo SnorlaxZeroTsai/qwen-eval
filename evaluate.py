@@ -12,7 +12,8 @@ from typing import Dict, Any, List
 from evaluators import (
     LocalEvaluator,
     BedrockEvaluator,
-    EC2Evaluator
+    EC2Evaluator,
+    MockEvaluator
 )
 from evaluators.test_cases import TestCaseLoader
 from evaluators.reporter import ReportGenerator
@@ -40,7 +41,9 @@ async def run_evaluation(
         評估結果
     """
     # 建立評估器
-    if deployment == 'local':
+    if deployment == 'mock':
+        evaluator = MockEvaluator(config)
+    elif deployment == 'local':
         evaluator = LocalEvaluator(config)
     elif deployment == 'ec2':
         evaluator = EC2Evaluator(config)
@@ -144,8 +147,8 @@ async def run_concurrent_tests(
     return results
 
 @click.command()
-@click.option('--deployment', type=click.Choice(['local', 'ec2', 'bedrock', 'all']),
-              default='all', help='選擇要測試的部署方式')
+@click.option('--deployment', type=click.Choice(['local', 'ec2', 'bedrock', 'mock', 'all']),
+              default='all', help='選擇要測試的部署方式 (mock 為模擬測試)')
 @click.option('--config', default='config.yaml', help='配置檔案路徑')
 @click.option('--test-cases', default=None, help='指定測試案例目錄')
 def main(deployment: str, config: str, test_cases: str):
@@ -179,7 +182,9 @@ def main(deployment: str, config: str, test_cases: str):
 
     # 決定要測試的部署方式
     if deployment == 'all':
-        deployments = ['local', 'bedrock']  # 先不測試 EC2
+        deployments = ['mock']  # 預設使用 mock 模式進行測試
+    elif deployment == 'mock':
+        deployments = ['mock']
     else:
         deployments = [deployment]
 

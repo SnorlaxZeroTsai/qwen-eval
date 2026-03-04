@@ -1,0 +1,35 @@
+version: '3.8'
+
+# 測試配置 - 使用小模型進行測試
+services:
+  vllm-test:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-test
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    environment:
+      - PYTHONUNBUFFERED=1
+
+    ports:
+      - "8000:8000"
+
+    # 使用一個小模型進行測試（如果沒有 Qwen 模型）
+    # 這會自動從 HuggingFace 下載小模型
+    command: >
+      --model facebook/opt-125m
+      --host 0.0.0.0
+      --port 8000
+      --gpu-memory-utilization 0.5
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
