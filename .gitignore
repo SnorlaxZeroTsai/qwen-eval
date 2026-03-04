@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# 測試與覆蓋率
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 專案特定
+config.yaml.local
+datasets/
+results/raw/
+*.log
+.env
+
+# 模型檔案
+*.bin
+*.safetensors
+models/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
