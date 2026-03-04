@@ -15,7 +15,10 @@
       "Bash(nvcc:*)",
       "Bash(echo:*)",
       "Bash(docker:*)",
-      "Bash(bash:*)"
+      "Bash(bash:*)",
+      "Bash(curl:*)",
+      "Bash(do if:*)",
+      "Bash(pkill:*)"
     ]
   }
 }

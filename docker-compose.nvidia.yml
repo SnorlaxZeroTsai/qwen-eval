@@ -7,7 +7,7 @@ services:
     container_name: qwen3-vllm-nvidia
     restart: unless-stopped
 
-    # GPU 配置
+    # GPU 配置與資源限制
     deploy:
       resources:
         reservations:
@@ -15,6 +15,9 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+          memory: 16G
+        limits:
+          memory: 64G
 
     environment:
       - PYTHONUNBUFFERED=1
@@ -48,14 +51,6 @@ services:
       timeout: 10s
       retries: 5
       start_period: 120s
-
-    # 資源限制
-    deploy:
-      resources:
-        limits:
-          memory: 64G
-        reservations:
-          memory: 16G
 
 # 定義卷
 volumes:

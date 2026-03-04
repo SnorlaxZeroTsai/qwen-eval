@@ -1,5 +1,5 @@
 model:
-  name: "qwen-qwen2.5-coder-32b-instruct"
+  name: "Qwen/Qwen2.5-Math-1.5B-Instruct"
   local_path: "/path/to/local/model"
 
 test_cases:

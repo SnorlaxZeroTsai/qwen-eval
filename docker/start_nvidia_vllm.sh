@@ -22,7 +22,7 @@ if ! nvidia-smi &> /dev/null; then
 fi
 
 echo "✓ NVIDIA GPU 已檢測"
-nvidia-smi --query-gpu,name,memory.total --format=csv,noheader
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || nvidia-smi -L
 
 echo ""
 echo "1. 拉取 NVIDIA 官方 vLLM 容器..."
