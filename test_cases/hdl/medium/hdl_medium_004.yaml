@@ -1,0 +1,7 @@
+category: hdl
+difficulty: intermediate
+expected_input_tokens: 380
+id: hdl_medium_004
+source: sample
+subcategory: medium
+task: 設計一個 FIFO 緩衝區，深度為 16，支援滿和空標誌

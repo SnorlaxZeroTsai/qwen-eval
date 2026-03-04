@@ -1,0 +1,7 @@
+category: hdl
+difficulty: intermediate
+expected_input_tokens: 350
+id: hdl_medium_005
+source: sample
+subcategory: medium
+task: 設計一個 PWM 控制器，可配置頻率和占空比

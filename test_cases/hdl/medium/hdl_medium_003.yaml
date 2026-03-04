@@ -1,0 +1,7 @@
+category: hdl
+difficulty: intermediate
+expected_input_tokens: 420
+id: hdl_medium_003
+source: sample
+subcategory: medium
+task: 設計一個 I2C 主機介面，包含起始、停止條件檢測

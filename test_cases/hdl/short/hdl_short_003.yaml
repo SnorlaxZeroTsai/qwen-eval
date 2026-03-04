@@ -1,0 +1,7 @@
+category: hdl
+difficulty: beginner
+expected_input_tokens: 60
+id: hdl_short_003
+source: sample
+subcategory: short
+task: 設計一個 D 觸發器

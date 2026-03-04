@@ -1,0 +1,7 @@
+category: hdl
+difficulty: advanced
+expected_input_tokens: 1400
+id: hdl_long_003
+source: sample
+subcategory: long
+task: 設計一個 PCIe Gen2 訓練序列邏輯，包含鏈路訓練和速度協商

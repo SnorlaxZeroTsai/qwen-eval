@@ -1,0 +1,7 @@
+category: hdl
+difficulty: intermediate
+expected_input_tokens: 450
+id: hdl_medium_002
+source: sample
+subcategory: medium
+task: 設計一個 SPI 主控制器，支援 CPOL 和 CPHA 配置

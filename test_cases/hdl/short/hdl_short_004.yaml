@@ -1,0 +1,7 @@
+category: hdl
+difficulty: beginner
+expected_input_tokens: 70
+id: hdl_short_004
+source: sample
+subcategory: short
+task: 設計一個 4-to-1 多工器

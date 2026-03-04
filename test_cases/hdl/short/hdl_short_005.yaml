@@ -1,0 +1,7 @@
+category: hdl
+difficulty: beginner
+expected_input_tokens: 75
+id: hdl_short_005
+source: sample
+subcategory: short
+task: 設計一個 8-bit 移位暫存器

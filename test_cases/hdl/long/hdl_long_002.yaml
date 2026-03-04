@@ -1,0 +1,7 @@
+category: hdl
+difficulty: advanced
+expected_input_tokens: 1500
+id: hdl_long_002
+source: sample
+subcategory: long
+task: 設計一個 DDR3 記憶體控制器，包含讀寫通道、時序校準和刷新邏輯

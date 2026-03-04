@@ -1,0 +1,7 @@
+category: hdl
+difficulty: advanced
+expected_input_tokens: 1600
+id: hdl_long_004
+source: sample
+subcategory: long
+task: 設計一個以太網 MAC 層，支援 10/100/1000 Mbps 速度和自動協商
