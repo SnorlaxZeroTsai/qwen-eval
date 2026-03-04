@@ -1,0 +1,66 @@
+# Qwen3-Code-30B 部署評估框架配置範例
+
+model:
+  name: "qwen-qwen2.5-coder-32b-instruct"
+  local_path: "/path/to/local/model"
+
+test_cases:
+  base_path: "./test_cases"
+  categories: ["hdl", "verification", "scripts"]
+  lengths: ["short", "medium", "long"]
+
+evaluation:
+  warmup_runs: 3
+  test_runs: 10
+  max_tokens: 512
+  temperature: 0.7
+
+deployment:
+  local:
+    framework: "vllm"
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.9
+    dtype: "bfloat16"
+    max_model_len: 8192
+    block_size: 16
+    max_num_seqs: 256
+    host: "127.0.0.1"
+    port: 8000
+
+  ec2:
+    instance_type: "p4d.24xlarge"
+    region: "us-east-1"
+    ami_id: "ami-xxxxxxxx"
+
+  bedrock:
+    region: "us-east-1"
+    model_id: "qwen-qwen2.5-coder-32b-instruct"
+
+output:
+  raw_data: "./results/raw"
+  report: "./results/report.md"
+  plots: "./results/plots"
+
+# 並發測試配置
+concurrent_tests:
+  enabled: true
+  levels: [1, 5, 10, 20, 50]
+  duration: 300
+  warmup_duration: 30
+
+# 輸入長度測試配置
+length_tests:
+  categories:
+    short:
+      min_tokens: 50
+      max_tokens: 200
+      num_cases: 8
+    medium:
+      min_tokens: 200
+      max_tokens: 500
+      num_cases: 10
+    long:
+      min_tokens: 500
+      max_tokens: 2000
+      num_cases: 8
+  runs_per_case: 10
