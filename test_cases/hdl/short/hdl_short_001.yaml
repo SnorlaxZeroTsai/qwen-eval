@@ -1,0 +1,7 @@
+category: hdl
+difficulty: beginner
+expected_input_tokens: 50
+id: hdl_short_001
+source: sample
+subcategory: short
+task: 設計一個 2 輸入 AND 閘

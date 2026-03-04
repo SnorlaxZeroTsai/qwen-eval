@@ -1,0 +1,7 @@
+category: hdl
+difficulty: intermediate
+expected_input_tokens: 400
+id: hdl_medium_001
+source: sample
+subcategory: medium
+task: 設計一個 UART 控制器，包含發送和接收邏輯

@@ -1,0 +1,7 @@
+category: hdl
+difficulty: beginner
+expected_input_tokens: 80
+id: hdl_short_002
+source: sample
+subcategory: short
+task: 設計一個 4-bit 計數器

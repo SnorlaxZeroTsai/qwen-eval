@@ -1,0 +1,7 @@
+category: hdl
+difficulty: advanced
+expected_input_tokens: 1200
+id: hdl_long_001
+source: sample
+subcategory: long
+task: 設計一個 RISC-V 處理器的整數執行單元，支援基本指令集
