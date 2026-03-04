@@ -1,0 +1,63 @@
+version: '3.8'
+
+# 使用 NVIDIA 官方 vLLM 容器 (經過優化，支援 GB10)
+services:
+  vllm-server:
+    image: nvcr.io/nvidia/vllm:25.09-py3
+    container_name: qwen3-vllm-nvidia
+    restart: unless-stopped
+
+    # GPU 配置
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    environment:
+      - PYTHONUNBUFFERED=1
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      # HuggingFace cache (自動下載模型)
+      - hf-cache:/root/.cache/huggingface
+      # 模型目錄（可選，如果已有本地模型）
+      - ./models:/models:ro
+      # 日誌目錄
+      - ./logs:/logs
+
+    # vLLM 啟動參數
+    command: >
+      vllm serve "Qwen/Qwen2.5-Coder-32B-Instruct"
+      --host 0.0.0.0
+      --port 8000
+      --dtype auto
+      --gpu-memory-utilization 0.9
+      --max-model-len 8192
+      --block-size 16
+      --max-num-seqs 256
+      --tensor-parallel-size 1
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+    # 資源限制
+    deploy:
+      resources:
+        limits:
+          memory: 64G
+        reservations:
+          memory: 16G
+
+# 定義卷
+volumes:
+  hf-cache:
+    driver: local
