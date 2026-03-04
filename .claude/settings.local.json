@@ -18,7 +18,10 @@
       "Bash(bash:*)",
       "Bash(curl:*)",
       "Bash(do if:*)",
-      "Bash(pkill:*)"
+      "Bash(pkill:*)",
+      "Bash(xargs -r docker stop)",
+      "Bash(xargs -r docker rm)",
+      "Bash(ls:*)"
     ]
   }
 }
