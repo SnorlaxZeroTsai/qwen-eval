@@ -116,35 +116,65 @@ print(f'按長度: {stats[\"by_subcategory\"]}')
 
 ## ⚠️ GPU 使用限制
 
-### NVIDIA GB10 相容性問題
+### NVIDIA GB10 相容性問題 - ✅ 已解決！
 
-您的 NVIDIA GB10 GPU (ARM64) 的 **Compute Capability 12.1** 超出了當前 vLLM Docker 容器的支援範圍 (8.0-12.0)。
+您的 NVIDIA GB10 GPU (ARM64) 的 **Compute Capability 12.1** 已透過 **NVIDIA 官方 vLLM 容器**成功支援！
 
-### 錯誤訊息
+### 解決方案 ✅
+
+**使用 NVIDIA 官方 vLLM 容器 (nvcr.io/nvidia/vllm:25.09-py3)**
+
+```bash
+# 快速測試 (使用小模型 ~3GB)
+docker run -d --gpus all -p 8000:8000 \
+    nvcr.io/nvidia/vllm:25.09-py3 \
+    vllm serve "Qwen/Qwen2.5-Math-1.5B-Instruct"
+
+# 或使用腳本
+bash docker/test_nvidia_vllm.sh
+
+# 使用完整模型 (~60GB)
+bash docker/start_nvidia_vllm.sh
+```
+
+### 測試結果
+
+```bash
+$ curl http://localhost:8000/health
+✓ Service is healthy!
+
+$ curl -X POST http://localhost:8000/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{"model": "Qwen/Qwen2.5-Math-1.5B-Instruct", ...}'
+✓ API responding correctly!
+```
+
+### 社區容器問題
+
+使用 vllm/vllm-openai 容器會出現以下錯誤：
 ```
 ptxas fatal: Value 'sm_121a' is not defined for option 'gpu-name'
 ```
 
-### 解決方案選項
+**解決方法**: 使用 NVIDIA 官方容器即可解決。
 
-#### 選項 A: 使用 Mock 模式 ✅
+### 其他選項
+
+#### 選項 A: 使用 NVIDIA 官方容器 ✅ **(推薦)**
+```bash
+bash docker/test_nvidia_vllm.sh  # 快速測試
+bash docker/start_nvidia_vllm.sh # 完整部署
+```
+
+#### 選項 B: 使用 Mock 模式 (無 GPU)
 ```bash
 python3 evaluate.py --deployment mock
 ```
 
-#### 選項 B: 使用 Bedrock API ✅
+#### 選項 C: 使用 Bedrock API
 ```bash
 python3 evaluate.py --deployment bedrock
 ```
-
-#### 選項 C: 嘗試舊版 vLLM
-```bash
-docker pull vllm/vllm-openai:v0.5.5
-# 使用 docker-compose.workaround.yml
-```
-
-#### 選項 D: 等待 vLLM 更新
-關注 vLLM GitHub 對 GB10 的支援
 
 ---
 

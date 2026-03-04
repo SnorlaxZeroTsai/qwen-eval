@@ -1,36 +1,51 @@
 # Docker 部署指南
 
+## ⭐ 重要更新：GB10 支援
+
+**NVIDIA 官方 vLLM 容器已成功解決 GB10 相容性問題！**
+
+對於 NVIDIA GB10 GPU (Compute Capability 12.1)，請使用 **NVIDIA 官方容器** `nvcr.io/nvidia/vllm:25.09-py3`。
+
+詳細請參考: [NVIDIA-VLLM.md](./NVIDIA-VLLM.md)
+
+---
+
+## 快速開始
+
+### 方法 1: NVIDIA 官方容器 (推薦 - 支援 GB10)
+
+```bash
+# 快速測試 (使用小模型 ~3GB)
+bash docker/test_nvidia_vllm.sh
+
+# 完整部署 (使用完整模型 ~60GB)
+bash docker/start_nvidia_vllm.sh
+```
+
+### 方法 2: 使用 Docker Compose
+
+```bash
+# 啟動服務
+docker compose -f docker-compose.nvidia.yml up -d
+
+# 查看日誌
+docker compose -f docker-compose.nvidia.yml logs -f
+
+# 檢查服務狀態
+docker compose -f docker-compose.nvidia.yml ps
+```
+
+---
+
 ## 前置要求
 
 - Docker 已安裝
 - NVIDIA Container Toolkit 已配置
-- Qwen2.5-Coder-32B 模型文件
+- 網絡連接 (用於從 HuggingFace 下載模型)
 
-## 快速開始
+---
 
-### 1. 準備模型
-
-將下載的模型放在 `models/` 目錄：
-
-```bash
-mkdir -p models
-# 將模型文件放在 models/qwen2.5-coder-32b-instruct/
-```
-
-### 2. 啟動 vLLM 服務器
-
-```bash
-# 使用 docker-compose
-docker-compose up -d vllm-server
-
-# 查看日誌
-docker-compose logs -f vllm-server
-
-# 檢查服務狀態
-docker-compose ps
-```
-
-### 3. 驗證服務
+## 驗證服務
 
 ```bash
 # 檢查健康狀態
@@ -38,23 +53,42 @@ curl http://localhost:8000/health
 
 # 測試 API
 curl http://localhost:8000/v1/models
+
+# 測試生成
+curl -X POST http://localhost:8000/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{"model": "Qwen/Qwen2.5-Coder-32B-Instruct", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-### 4. 運行評估
+---
+
+## 運行評估
 
 ```bash
 # 在本地運行評估（連接到 Docker 中的 vLLM）
 source venv/bin/activate
 python3 evaluate.py --deployment local
-
-# 或在 Docker 中運行評估
-docker-compose up evaluator
-docker exec -it qwen3-evaluator python evaluate.py --deployment local
 ```
+
+---
 
 ## 手動運行 vLLM 容器
 
-如果不想使用 docker-compose：
+### NVIDIA 官方容器 (推薦)
+
+```bash
+docker run -d --gpus all -p 8000:8000 \
+    -v hf-cache:/root/.cache/huggingface \
+    --name qwen3-vllm \
+    nvcr.io/nvidia/vllm:25.09-py3 \
+    vllm serve "Qwen/Qwen2.5-Coder-32B-Instruct" \
+    --host 0.0.0.0 \
+    --port 8000
+```
+
+### 社區容器 (可能有 GB10 相容性問題)
+
+⚠️ **不推薦用於 GB10 GPU**
 
 ```bash
 docker run -d \
