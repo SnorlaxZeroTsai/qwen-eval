@@ -21,6 +21,3 @@ def test_performance_metrics():
     stats = metrics.get_statistics()
     assert stats['latency']['mean'] == 1.5
     assert stats['tokens']['total_input'] == 25
-
-if __name__ == '__main__':
-    pytest tests/test_base.py -v
