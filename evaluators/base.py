@@ -3,7 +3,7 @@
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 from dataclasses import dataclass
 import time
 
@@ -14,7 +14,8 @@ class GenerationResult:
     latency: float
     input_tokens: int
     output_tokens: int
-    ttft: Optional[float] = None  # Time to First Token
+    ttft: Optional[float] = None  # Time to First Token (deprecated, use timestamps)
+    timestamps: Optional[List[float]] = None  # Per-token timestamps [t0, t1, t2, ..., tN]
     error: Optional[str] = None
 
 class BaseEvaluator(ABC):
