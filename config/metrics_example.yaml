@@ -1,0 +1,100 @@
+# Metrics Enhancement Configuration Example
+
+# Scenarios to test
+scenarios:
+  # Short input / Short output
+  - id: S_S
+    input_tokens: 50
+    output_tokens: 50
+  - id: S_M
+    input_tokens: 50
+    output_tokens: 200
+  - id: S_L
+    input_tokens: 50
+    output_tokens: 500
+
+  # Medium input / Short output
+  - id: M_S
+    input_tokens: 500
+    output_tokens: 50
+  - id: M_M
+    input_tokens: 500
+    output_tokens: 200
+  - id: M_L
+    input_tokens: 500
+    output_tokens: 500
+
+  # Long input / Short output
+  - id: L_S
+    input_tokens: 1000
+    output_tokens: 50
+  - id: L_M
+    input_tokens: 1000
+    output_tokens: 200
+  - id: L_L
+    input_tokens: 1000
+    output_tokens: 500
+
+# Batch sizes to test
+batch_sizes:
+  - 1
+  - 8
+  - 16
+
+# Concurrency levels to test
+concurrency:
+  low:
+    - 1
+    - 5
+  medium:
+    - 10
+    - 20
+    - 50
+  high:
+    - 100
+    - 200
+
+# Metrics to collect
+metrics:
+  - ttft      # Time To First Token
+  - tpot      # Time Per Output Token
+  - ttl       # Time To Last Token
+  - itl       # Inter-Token Latency
+  - throughput # Throughput
+  - token_rate # Token Generation Rate
+
+# Statistics to calculate
+statistics:
+  - mean
+  - median
+  - std
+  - p50
+  - p95
+  - p99
+  - min
+  - max
+
+# Report configuration
+report:
+  layers:
+    - layer1  # Executive summary
+    - layer2  # Scenario analysis
+
+  # Output directory
+  output_dir: "results"
+
+  # Chart types to generate
+  charts:
+    - bar
+    - heatmap
+    - boxplot
+    - cdf
+    - line
+
+# Metadata template
+metadata:
+  environment: "{{ ENVIRONMENT_NAME }}"
+  hardware: "{{ HARDWARE_SPEC }}"
+  test_date: "{{ TEST_DATE }}"
+  model: "{{ MODEL_NAME }}"
+  vllm_version: "{{ VLLM_VERSION }}"
